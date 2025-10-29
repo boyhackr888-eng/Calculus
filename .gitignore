@@ -32,3 +32,62 @@ google-services.json
 
 # Android Profiling
 *.hprof
+import random
+
+def calculate_damage(base_attack, multiplier, defense):
+    return max(0, (base_attack * multiplier) - defense)
+
+def calculate_stat_boost(base_stat, boost_percent):
+    return base_stat * (1 + boost_percent / 100)
+
+def check_probability(success_rate):
+    roll = random.randint(1, 100)
+    return roll <= success_rate, roll
+
+def calculate_level_xp(current_level, base_xp=100, growth_rate=1.5):
+    return int(base_xp * (growth_rate ** (current_level - 1)))
+
+def main():
+    print("Game Math Calculator")
+    print("Options:")
+    print("1. Damage Calculation")
+    print("2. Stat Boost")
+    print("3. Probability Check")
+    print("4. Leveling XP")
+    print("5. Exit")
+    
+    while True:
+        choice = input("\nChoose an option (1-5): ")
+        
+        if choice == '1':
+            base_attack = float(input("Enter base attack: "))
+            multiplier = float(input("Enter multiplier (e.g., 1.2 for 20% boost): "))
+            defense = float(input("Enter defense: "))
+            damage = calculate_damage(base_attack, multiplier, defense)
+            print(f"Final damage: {damage}")
+        
+        elif choice == '2':
+            base_stat = float(input("Enter base stat: "))
+            boost_percent = float(input("Enter boost percentage (e.g., 15 for 15%): "))
+            new_stat = calculate_stat_boost(base_stat, boost_percent)
+            print(f"New stat: {new_stat}")
+        
+        elif choice == '3':
+            success_rate = int(input("Enter success rate (1-100): "))
+            success, roll = check_probability(success_rate)
+            print(f"Roll: {roll} - {'Success' if success else 'Failure'}")
+        
+        elif choice == '4':
+            current_level = int(input("Enter current level: "))
+            xp_needed = calculate_level_xp(current_level)
+            print(f"XP needed for level {current_level + 1}: {xp_needed}")
+        
+        elif choice == '5':
+            print("Exiting calculator.")
+            break
+        
+        else:
+            print("Invalid choice. Try again.")
+
+if __name__ == "__main__":
+    main()
